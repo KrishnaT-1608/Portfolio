@@ -1,0 +1,116 @@
+/* Skills Section - Premium Marquee Design */
+.skills {
+    background: transparent;
+    overflow: hidden;
+    position: relative;
+    padding: var(--spacing-4xl) 0;
+}
+
+.skills-marquee-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee-row {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.marquee-track {
+    display: flex;
+    gap: 1.5rem;
+    width: max-content;
+}
+
+/* Scroll Animations */
+.scroll-left {
+    animation: scroll-left 80s linear infinite;
+}
+
+.scroll-right {
+    animation: scroll-right 80s linear infinite;
+}
+
+/* Pause on hover */
+.marquee-track:hover {
+    animation-play-state: paused;
+}
+
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes scroll-right {
+    0% {
+        transform: translateX(-50%);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* Skill Card for Marquee */
+.skill-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-full);
+    transition: all 0.3s ease;
+    cursor: default;
+    white-space: nowrap;
+    backdrop-filter: blur(5px);
+}
+
+.skill-card:hover {
+    border-color: var(--accent-primary);
+    background: rgba(124, 58, 237, 0.15);
+    box-shadow: 0 0 15px rgba(124, 58, 237, 0.3);
+    transform: translateY(-2px);
+}
+
+.skill-icon {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s ease;
+}
+
+.skill-card:hover .skill-icon {
+    color: white;
+}
+
+.skill-name {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+    .marquee-track {
+        gap: 1rem;
+    }
+
+    .scroll-left,
+    .scroll-right {
+        animation-duration: 60s;
+        /* Slightly faster on mobile to feel responsive */
+    }
+}
